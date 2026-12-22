@@ -1,0 +1,13 @@
+
+/* Previous navy/blue portfolio format, tailored for the three new weekly sections. */
+.new-evidence-image { display:block; width:100%; height:460px; padding:8px; object-fit:contain!important; background:white; }
+.new-evidence-image.course-image { height:auto; max-height:520px; padding:0; }
+.portfolio-person { padding:28px; }
+.portfolio-person .avatar { width:64px; height:64px; border-radius:16px; background:#e0f4ff; color:var(--mid-blue); display:flex; justify-content:center; align-items:center; font-size:1.6rem; margin-bottom:18px; }
+.portfolio-person .id-badge { display:inline-block; color:#03045e; background:#f0f8ff; padding:4px 10px; border-radius:20px; font-weight:700; font-size:.8rem; margin-bottom:12px; }
+.portfolio-person .role-text { color:#0077b6; font-weight:700; }
+.portfolio-person h4 { color:#03045e; }
+.finding-icon { position:relative; }
+.finding-icon .finding-check { position:absolute; }
+.finding-icon i { display:none; }
+@media(max-width:767.98px) { .new-evidence-image{height:340px} }
