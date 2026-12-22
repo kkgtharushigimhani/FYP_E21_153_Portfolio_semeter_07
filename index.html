@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="utf-8">
+    <title>Research Portfolio | IWMTAS</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="wound monitoring, diabetic foot ulcer, thermal monitoring, smart bandage, TMP117, FYP" name="keywords">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+    
+    
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0096c7;
+            --dark-blue: #03045e;
+            --mid-blue: #0077b6;
+            --light-blue: #caf0f8;
+            --accent: #00b4d8;
+        }
+        body { font-family: 'Inter', sans-serif; }
+
+        /* neutralise unused template overlay */
+        .header-top { height: auto !important; position: static !important; }
+        .header-top::before, .header-top::after { display: none !important; content: none !important; }
+        .navbar-brand-2::before, .navbar-brand-2::after { display: none !important; content: none !important; }
+        .header-carousel { display: none !important; }
+        h1,h2,h3,h4,h5,h6 { font-family: 'Space Grotesk', sans-serif; }
+
+        /* NAV */
+        .topnav { background: var(--dark-blue); padding: 10px 0; }
+        .topnav span { color: #ade8f4; font-size: 0.82rem; }
+        .topnav span i { color: var(--accent); margin-right: 6px; }
+        .main-nav { background: #fff; box-shadow: 0 2px 20px rgba(0,0,0,0.08); position: sticky; top: 0; z-index: 999; }
+        .main-nav .navbar-brand { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.2rem; color: var(--dark-blue) !important; }
+        .main-nav .nav-link { font-weight: 500; color: #333; font-size: 0.9rem; padding: 8px 16px !important; border-radius: 6px; transition: all 0.3s; }
+        .main-nav .nav-link:hover, .main-nav .nav-link.active { background: var(--light-blue); color: var(--mid-blue); }
+
+        /* HERO */
+        .hero { background: linear-gradient(135deg, #03045e 0%, #0077b6 60%, #00b4d8 100%); min-height: 88vh; display: flex; align-items: center; }
+        .hero-tag { display: inline-block; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: #ade8f4; font-size: 0.78rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; padding: 6px 16px; border-radius: 20px; margin-bottom: 20px; }
+        .hero h1 { font-size: 2.8rem; font-weight: 800; color: #fff; line-height: 1.15; }
+        .hero p { color: rgba(255,255,255,0.85); font-size: 1.05rem; max-width: 540px; }
+        .stat-card { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); border-radius: 16px; padding: 22px; text-align: center; }
+        .stat-card .num { font-size: 2.2rem; font-weight: 800; color: #fff; }
+        .stat-card .label { font-size: 0.78rem; color: rgba(255,255,255,0.75); margin-top: 4px; }
+        .btn-hero-primary { background: #fff; color: var(--mid-blue); font-weight: 700; padding: 13px 28px; border-radius: 10px; border: none; transition: all 0.3s; }
+        .btn-hero-primary:hover { background: var(--light-blue); }
+        .btn-hero-outline { border: 2px solid rgba(255,255,255,0.6); color: #fff; font-weight: 600; padding: 11px 26px; border-radius: 10px; background: transparent; transition: all 0.3s; }
+        .btn-hero-outline:hover { background: rgba(255,255,255,0.1); color: #fff; }
+
+        /* WEEK TABS */
+        .week-nav { background: #f8f9fa; border-bottom: 2px solid #e9ecef; }
+        .week-tab { display: inline-block; padding: 14px 24px; font-weight: 600; font-size: 0.88rem; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; color: #666; transition: all 0.3s; white-space: nowrap; }
+        .week-tab.active { border-bottom-color: var(--mid-blue); color: var(--mid-blue); }
+        .week-tab.disabled { color: #bbb; cursor: default; }
+        .week-tab:hover:not(.disabled) { color: var(--mid-blue); }
+
+        /* SECTION HEADERS */
+        .sec-tag { display: inline-block; background: #e0f4ff; color: var(--mid-blue); font-size: 0.75rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 5px 14px; border-radius: 20px; margin-bottom: 10px; }
+        .sec-title { font-size: 2rem; font-weight: 800; color: var(--dark-blue); }
+
+        /* PAPER CARDS */
+        .paper-card { border: 1px solid #e2e8f0; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 4px 20px rgba(0,0,0,0.06); margin-bottom: 40px; }
+        .paper-card-header { background: linear-gradient(135deg, var(--dark-blue), var(--mid-blue)); padding: 28px 32px; }
+        .paper-card-header .paper-num { font-size: 0.72rem; font-weight: 700; letter-spacing: 2px; color: #ade8f4; text-transform: uppercase; margin-bottom: 10px; }
+        .paper-card-header h3 { color: #fff; font-size: 1.3rem; margin-bottom: 8px; }
+        .paper-card-header .authors { color: rgba(255,255,255,0.75); font-size: 0.82rem; }
+        .paper-card-body { padding: 32px; }
+
+        /* INFO BOXES */
+        .info-box { background: #f0f8ff; border-left: 4px solid var(--primary); border-radius: 0 10px 10px 0; padding: 18px 20px; margin-bottom: 18px; }
+        .info-box h6 { font-weight: 700; color: var(--dark-blue); margin-bottom: 6px; font-size: 0.88rem; }
+        .info-box p { font-size: 0.87rem; color: #444; margin: 0; line-height: 1.6; }
+
+        /* IMAGE DISPLAY */
+        .fig-box { border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; background: #f9f9f9; }
+        .fig-box img { width: 100%; object-fit: cover; }
+        .fig-caption { padding: 10px 14px; font-size: 0.78rem; color: #666; background: #f9f9f9; border-top: 1px solid #eee; }
+
+        /* DATA TABLE */
+        .data-table th { background: var(--mid-blue); color: #fff; font-size: 0.8rem; padding: 10px 12px; }
+        .data-table td { font-size: 0.82rem; padding: 9px 12px; vertical-align: middle; }
+        .badge-danger-sm { background: #fee2e2; color: #c53030; padding: 3px 9px; border-radius: 10px; font-size: 0.72rem; font-weight: 700; }
+        .badge-warn-sm { background: #fef3c7; color: #92400e; padding: 3px 9px; border-radius: 10px; font-size: 0.72rem; font-weight: 700; }
+        .badge-ok-sm { background: #d1fae5; color: #065f46; padding: 3px 9px; border-radius: 10px; font-size: 0.72rem; font-weight: 700; }
+
+        /* FINDING ROWS */
+        .finding { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid #f0f0f0; align-items: flex-start; }
+        .finding:last-child { border-bottom: none; }
+        .finding-icon { width: 38px; height: 38px; min-width: 38px; border-radius: 10px; background: #e0f4ff; display: flex; align-items: center; justify-content: center; color: var(--mid-blue); font-size: 0.95rem; }
+        .finding-text strong { font-size: 0.9rem; color: #1a202c; }
+        .finding-text p { font-size: 0.84rem; color: #555; margin: 3px 0 0; line-height: 1.5; }
+
+        /* RELEVANCE ALERT */
+        .relevance-box { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #93c5fd; border-radius: 12px; padding: 20px 24px; margin-top: 24px; }
+        .relevance-box strong { color: var(--dark-blue); }
+        .relevance-box p { font-size: 0.87rem; color: #1e3a5f; margin: 6px 0 0; line-height: 1.6; }
+
+        /* SENSOR COMPARE TABLE */
+        .sensor-table th { background: var(--dark-blue); color: #fff; font-size: 0.78rem; padding: 10px 14px; }
+        .sensor-table td { font-size: 0.82rem; padding: 10px 14px; }
+        .sensor-table tr:nth-child(even) { background: #f8faff; }
+        .sensor-table .highlight { font-weight: 700; color: var(--mid-blue); }
+
+        /* RESULTS GRID */
+        .result-pill { text-align: center; background: #e0f4ff; border-radius: 14px; padding: 20px 12px; }
+        .result-pill .rnum { font-size: 2rem; font-weight: 800; color: var(--mid-blue); }
+        .result-pill .rlabel { font-size: 0.78rem; color: #555; margin-top: 4px; }
+
+        /* COMING SOON CARD */
+        .coming-card { background: #f8f9fa; border: 2px dashed #dee2e6; border-radius: 16px; padding: 40px; text-align: center; color: #999; }
+        .coming-card i { font-size: 2.5rem; margin-bottom: 16px; display: block; }
+
+        /* TIMELINE */
+        .timeline-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--mid-blue); flex-shrink: 0; margin-top: 4px; }
+        .timeline-dot.gray { background: #ccc; }
+        .timeline-line { width: 2px; background: #e2e8f0; flex-grow: 1; min-height: 30px; margin-left: 6px; }
+
+        /* FOOTER */
+        .footer-main { background: var(--dark-blue); padding: 60px 0 30px; }
+        .footer-main h5 { color: #fff; margin-bottom: 20px; font-weight: 700; }
+        .footer-main a { color: rgba(255,255,255,0.65); font-size: 0.88rem; display: block; margin-bottom: 8px; text-decoration: none; transition: color 0.2s; }
+        .footer-main a:hover { color: var(--accent); }
+        .footer-main p { color: rgba(255,255,255,0.6); font-size: 0.88rem; }
+        .footer-copy { background: #020b1a; padding: 18px 0; text-align: center; color: rgba(255,255,255,0.4); font-size: 0.82rem; }
+
+        /* FIX: remove black/orange diagonal overlay from old template CSS */
+        .navbar-brand::before, .navbar-brand::after,
+        .navbar-brand-2::before, .navbar-brand-2::after,
+        .main-nav .navbar-brand::before, .main-nav .navbar-brand::after,
+        .hero-shape-1, .hero-shape-2,
+        .hero-shape-1::before, .hero-shape-1::after,
+        .hero-shape-2::before, .hero-shape-2::after {
+            content: none !important;
+            display: none !important;
+            width: 0 !important;
+            height: 0 !important;
+            background: transparent !important;
+            transform: none !important;
+            border: 0 !important;
+        }
+        .main-nav, .main-nav .navbar, .main-nav .navbar-brand, .main-nav .navbar-nav {
+            position: relative !important;
+            z-index: 9999 !important;
+            overflow: visible !important;
+        }
+    </style>
+<link rel="stylesheet" href="css/portfolio.css"><link rel="stylesheet" href="css/week123.css"></head><body id="top"><div class="topnav">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <span><i class="fas fa-university"></i>EE405 — Undergraduate Project  |  <i class="fas fa-calendar-alt"></i> 2025–2026</span>
+        <span><i class="fas fa-tag"></i>Biomedical Engineering &amp; Smart Healthcare</span>
+    </div>
+</div><div class="main-nav py-2"><div class="container"><nav class="navbar p-0 portfolio-navbar" aria-label="Main navigation"><a class="navbar-brand me-3" href="index.html"><i class="fas fa-heartbeat me-2"></i>IWMTAS</a><button class="navbar-toggler portfolio-menu-toggle" type="button" aria-controls="navMain" aria-expanded="false" aria-label="Toggle navigation">☰</button><div class="portfolio-nav-links" id="navMain"><a class="nav-link active" href="index.html">Home</a><a class="nav-link" href="#week1">Week 1</a><a class="nav-link" href="#week2">Week 2</a><a class="nav-link" href="#week3">Week 3</a><a class="nav-link" href="#evidence">Evidence</a><a class="nav-link" href="team.html">Team</a><a class="nav-link" href="contact.html">Contact</a></div></nav></div></div><main><section class="hero"><div class="container"><div class="row align-items-center g-5 py-5"><div class="col-lg-6"><div class="hero-tag">Final Year Project · FYP Portfolio</div><h1>Intelligent Wound Monitoring &amp; Therapy Adjustment System</h1><p class="my-4">A three-week portfolio documenting thermal-sensor learning and the proposed ESP32-C3-based temperature, pH and moisture-sensing interface for a smart wound-monitoring patch.</p><div class="d-flex flex-wrap gap-3"><a class="btn-hero-primary text-decoration-none" href="#week1">View Weekly Portfolio</a><a class="btn-hero-outline text-decoration-none" href="#project-overview">Project Overview</a></div></div><div class="col-lg-6"><div class="row g-3"><div class="col-6"><div class="stat-card"><div class="num">3</div><div class="label">Weekly entries</div></div></div><div class="col-6"><div class="stat-card"><div class="num">ESP32-C3</div><div class="label">Proposed controller</div></div></div><div class="col-6"><div class="stat-card"><div class="num">TMP117</div><div class="label">Temperature sensor</div></div></div><div class="col-6"><div class="stat-card"><div class="num">PANI</div><div class="label">Proposed pH electrode</div></div></div></div></div></div></div></section><div style="background:#fff; border-bottom: 2px solid #e2e8f0; padding: 18px 0;">
+    <div class="container">
+        <div class="row align-items-center g-3">
+            <!-- Researcher -->
+            <div class="col-md-4 d-flex align-items-center gap-3">
+                <div style="width:48px;height:48px;min-width:48px;border-radius:50%;background:linear-gradient(135deg,#0077b6,#00b4d8);display:flex;align-items:center;justify-content:center;">
+                    <i class="fas fa-user-graduate" style="color:#fff;font-size:1.2rem;"></i>
+                </div>
+                <div>
+                    <div style="font-weight:700;color:#03045e;font-size:0.95rem;font-family:'Space Grotesk',sans-serif;">GIMHANI K.K.G.T.</div>
+                    <div style="font-size:0.78rem;color:#666;">Undergraduate Researcher · FYP</div>
+                </div>
+            </div>
+            <!-- University -->
+            <div class="col-md-4 d-flex align-items-center gap-3">
+                <div style="width:48px;height:48px;min-width:48px;border-radius:50%;background:#f0f8ff;display:flex;align-items:center;justify-content:center;">
+                    <i class="fas fa-university" style="color:#0077b6;font-size:1.1rem;"></i>
+                </div>
+                <div>
+                    <div style="font-weight:600;color:#03045e;font-size:0.88rem;">University of Peradeniya</div>
+                    <div style="font-size:0.78rem;color:#666;">Dept. of Electrical &amp; Electronic Engineering</div>
+                </div>
+            </div>
+            <!-- Supervisor -->
+            <div class="col-md-4 d-flex align-items-center gap-3">
+                <div style="width:48px;height:48px;min-width:48px;border-radius:50%;background:#f0f8ff;display:flex;align-items:center;justify-content:center;">
+                    <i class="fas fa-chalkboard-teacher" style="color:#0077b6;font-size:1.1rem;"></i>
+                </div>
+                <div>
+                    <div style="font-weight:600;color:#03045e;font-size:0.88rem;">Dr. Ruwan Ranaweera</div>
+                    <div style="font-size:0.78rem;color:#666;">Project Supervisor</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div><section class="py-5" id="project-overview" style="background:#f8faff"><div class="container py-3"><div class="text-center mb-5"><div class="sec-tag">Project Overview</div><h2 class="sec-title">Wound-monitoring circuit development</h2><p class="text-muted mt-2 mx-auto" style="max-width:850px">The new portfolio focuses on learning and initial circuit design, based on the uploaded course screenshot and handwritten design notes.</p></div><article class="paper-card"><div class="paper-card-header"><div class="paper-num">Current work</div><h3>Sensor interfaces for the wound-monitoring system</h3><div class="authors">Thermal sensors · ESP32-C3 · TMP117 · pH · moisture / impedance</div></div><div class="paper-card-body"><div class="row g-3"><div class="col-md-4"><div class="info-box h-100"><h6>Temperature</h6><p>Review thermal sensors and design a shared digital bus for three TMP117 sensing locations.</p></div></div><div class="col-md-4"><div class="info-box h-100"><h6>pH</h6><p>Plan a selectable PANI sensing electrode and common reference readout.</p></div></div><div class="col-md-4"><div class="info-box h-100"><h6>Moisture</h6><p>Consider connector signals and electrode zones for a later impedance measurement circuit.</p></div></div></div><div class="relevance-box"><strong>Relevance to IWMTAS</strong><p>The sketches document design planning and learning. They do not establish a fabricated or clinically validated device.</p></div></div></article></div></section><div class="week-nav overflow-auto"><div class="container d-flex"><a class="week-tab text-decoration-none active" href="#week1">Week 1 — Thermal sensor learning</a><a class="week-tab text-decoration-none" href="#week2">Week 2 — ESP32-C3 / TMP117 design</a><a class="week-tab text-decoration-none" href="#week3">Week 3 — pH and multi-sensor interface</a></div></div><section class="py-5" id="week1" style="background:#f8faff"><div class="container py-4"><div class="text-center mb-5"><div class="sec-tag">Week 1</div><h2 class="sec-title">Thermal Sensors &amp; Sensor Circuit Design</h2><p class="text-muted mt-2 mx-auto" style="max-width:850px">Course-based learning about temperature sensing and embedded circuit interfaces.</p></div><div class="paper-card weekly-work-card"><div class="paper-card-body"><h3 class="h5 fw-bold" style="color:var(--dark-blue)">Work covered in Week 1</h3><p>The study focused on the Thermal Sensors module in the Sensors and Sensor Circuit Design course from the University of Colorado Boulder.</p><ul class="mb-0"><li>Reviewed the module introduction and learning objectives.</li><li>Identified common embedded sensing devices, analog and digital interfaces, and thermal-sensor types.</li><li>Connected the course topics to the planned wound temperature-monitoring system.</li></ul><details class="week-readmore"><summary>Read more details for Week 1</summary><div class="week-readmore-body"><p>The course page describes thermistors, resistance temperature detectors (RTDs) and thermocouples, including their theory, packaging and component selection.</p><p>The screenshot shows the Course Introduction marked complete; it does not show completion of the full Thermal Sensors module.</p></div></details></div></div><article class="paper-card"><div class="paper-card-header"><div class="paper-num">Course evidence</div><h3>Sensors and Sensor Circuit Design</h3><div class="authors">University of Colorado Boulder · Module 1 — Thermal Sensors</div></div><div class="paper-card-body"><div class="row g-3 mb-4"><div class="col-12"><figure class="fig-box h-100"><a class="evidence-link" href="img/evidence/thermal-sensor-course.webp" target="_blank" rel="noopener noreferrer"><img class="new-evidence-image course-image" src="img/evidence/thermal-sensor-course.webp" alt="Uploaded course screenshot: Thermal Sensors module and course-introduction progress." loading="lazy" decoding="async"></a><figcaption class="fig-caption">Uploaded course screenshot: Thermal Sensors module and course-introduction progress.</figcaption></figure></div></div><div class="finding"><div class="finding-icon"><i class="fas fa-check" aria-hidden="true"></i><span class="finding-check">✓</span></div><div class="finding-text"><strong>Thermal sensor fundamentals</strong><p>Course topics include thermistors, RTDs and thermocouples.</p></div></div><div class="finding"><div class="finding-icon"><i class="fas fa-check" aria-hidden="true"></i><span class="finding-check">✓</span></div><div class="finding-text"><strong>Sensor-to-controller interfaces</strong><p>The module introduces analog and digital interfaces that support later embedded circuit selection.</p></div></div><div class="relevance-box"><strong>Relevance to IWMTAS</strong><p>The study provides background for understanding temperature measurement and the chosen TMP117 digital sensor interface.</p></div></div></article></div></section><section class="py-5" id="week2" style="background:#fff"><div class="container py-4"><div class="text-center mb-5"><div class="sec-tag">Week 2</div><h2 class="sec-title">ESP32-C3 &amp; TMP117 Temperature Circuit</h2><p class="text-muted mt-2 mx-auto" style="max-width:850px">Controller selection, I²C pin planning and distributed TMP117 circuit sketches.</p></div><div class="paper-card weekly-work-card"><div class="paper-card-body"><h3 class="h5 fw-bold" style="color:var(--dark-blue)">Work covered in Week 2</h3><p>The handwritten notes develop a draft temperature measurement architecture using an ESP32-C3 Super Mini and three TMP117 devices.</p><ul class="mb-0"><li>Reviewed the controller pinout and TMP117 package connections.</li><li>Investigated boot-strapping and interface pin constraints.</li><li>Sketched a shared I²C bus, address selection and decoupling for three temperature sensors.</li><li>Documented the proposed supply, ground and signal connections.</li></ul><details class="week-readmore"><summary>Read more details for Week 2</summary><div class="week-readmore-body"><p>The sketches assign SDA to GPIO5 and SCL to GPIO10, with the TMP117 ADD0 connection varied between sensors.</p><p>A 3.3 V supply, common ground, 4.7 kΩ bus pull-ups and 100 nF decoupling are shown in the design notes. The exact pin assignments and electrical design require verification before fabrication.</p></div></details></div></div><article class="paper-card"><div class="paper-card-header"><div class="paper-num">Temperature circuit · Draft design</div><h3>ESP32-C3 and TMP117 Connections</h3><div class="authors">Handwritten design notes · pages 2–5</div></div><div class="paper-card-body"><div class="row g-3 mb-4"><div class="col-md-6"><figure class="fig-box h-100"><a class="evidence-link" href="img/evidence/circuit-page-2.jpg" target="_blank" rel="noopener noreferrer"><img class="new-evidence-image" src="img/evidence/circuit-page-2.jpg" alt="Circuit notes, p. 2 — ESP32-C3 Super Mini and TMP117 package pinout." loading="lazy" decoding="async"></a><figcaption class="fig-caption">Circuit notes, p. 2 — ESP32-C3 Super Mini and TMP117 package pinout.</figcaption></figure></div><div class="col-md-6"><figure class="fig-box h-100"><a class="evidence-link" href="img/evidence/circuit-page-3.jpg" target="_blank" rel="noopener noreferrer"><img class="new-evidence-image" src="img/evidence/circuit-page-3.jpg" alt="Circuit notes, p. 3 — GPIO constraints and I²C pin review." loading="lazy" decoding="async"></a><figcaption class="fig-caption">Circuit notes, p. 3 — GPIO constraints and I²C pin review.</figcaption></figure></div><div class="col-md-6"><figure class="fig-box h-100"><a class="evidence-link" href="img/evidence/circuit-page-4.jpg" target="_blank" rel="noopener noreferrer"><img class="new-evidence-image" src="img/evidence/circuit-page-4.jpg" alt="Circuit notes, p. 4 — Proposed single-sensor wiring and controller signals." loading="lazy" decoding="async"></a><figcaption class="fig-caption">Circuit notes, p. 4 — Proposed single-sensor wiring and controller signals.</figcaption></figure></div><div class="col-md-6"><figure class="fig-box h-100"><a class="evidence-link" href="img/evidence/circuit-page-5.jpg" target="_blank" rel="noopener noreferrer"><img class="new-evidence-image" src="img/evidence/circuit-page-5.jpg" alt="Circuit notes, p. 5 — Three TMP117 devices sharing the supply and I²C lines." loading="lazy" decoding="async"></a><figcaption class="fig-caption">Circuit notes, p. 5 — Three TMP117 devices sharing the supply and I²C lines.</figcaption></figure></div></div><h4 class="h6 fw-bold">Assignments recorded in the sketch</h4><div class="table-responsive mb-4"><table class="table table-bordered data-table"><thead><tr><th>Signal / item</th><th>Draft assignment</th></tr></thead><tbody><tr><td>SDA</td><td>GPIO5</td></tr><tr><td>SCL</td><td>GPIO10</td></tr><tr><td>Supply</td><td>3.3 V and common ground</td></tr><tr><td>ADD0</td><td>Varied by sensor to distinguish I²C addresses</td></tr><tr><td>Pull-ups / bypass</td><td>4.7 kΩ on SDA/SCL; 100 nF at each sensor</td></tr></tbody></table></div><div class="relevance-box"><strong>Relevance to IWMTAS</strong><p>The circuit notes establish a proposed method to monitor temperature at three locations. The assignments are recorded research evidence, not final verified wiring.</p></div></div></article></div></section><section class="py-5" id="week3" style="background:#f8faff"><div class="container py-4"><div class="text-center mb-5"><div class="sec-tag">Week 3</div><h2 class="sec-title">pH Circuit &amp; Multi-Sensor Interface</h2><p class="text-muted mt-2 mx-auto" style="max-width:850px">Preliminary pH signal conditioning and flexible patch interface planning.</p></div><div class="paper-card weekly-work-card"><div class="paper-card-body"><h3 class="h5 fw-bold" style="color:var(--dark-blue)">Work covered in Week 3</h3><p>The design work extends the temperature circuit toward a multi-parameter interface by outlining the flexible connector, a pH signal path and proposed sensing zones.</p><ul class="mb-0"><li>Drafted a flexible connector for the sensing patch and reusable electronics.</li><li>Sketched the PANI-electrode channel selection using a CD74HC4067 multiplexer.</li><li>Reviewed INA333 instrumentation amplification and the reference/bias arrangement.</li><li>Considered a unity-gain buffer for the bias/reference discussion.</li><li>Outlined drive and sense lines for the proposed three impedance-sensing zones.</li></ul><details class="week-readmore"><summary>Read more details for Week 3</summary><div class="week-readmore-body"><p>The pH notes show PANI electrode signals feeding a CD74HC4067 channel selector and INA333 readout; an Ag/AgCl reference and a bias/reference circuit are shown separately.</p><p>The connector notes allocate shared temperature signals, pH signals and drive/sense lines. The written pin ranges for the later zones and the bias/reference labels are preliminary and inconsistent; those items still need checking.</p></div></details></div></div><article class="paper-card"><div class="paper-card-header"><div class="paper-num">Patch interface · Draft design</div><h3>Flexible Connector and Sensing Zones</h3><div class="authors">Handwritten design notes · page 1</div></div><div class="paper-card-body"><div class="row g-3 mb-4"><div class="col-lg-7"><figure class="fig-box h-100"><a class="evidence-link" href="img/evidence/circuit-page-1.jpg" target="_blank" rel="noopener noreferrer"><img class="new-evidence-image" src="img/evidence/circuit-page-1.jpg" alt="Circuit notes, p. 1 — Draft 20-pin connector, supply blocks and shared I²C bus." loading="lazy" decoding="async"></a><figcaption class="fig-caption">Circuit notes, p. 1 — Draft 20-pin connector, supply blocks and shared I²C bus.</figcaption></figure></div><div class="col-lg-5"><div class="finding"><div class="finding-icon"><i class="fas fa-check" aria-hidden="true"></i><span class="finding-check">✓</span></div><div class="finding-text"><strong>Temperature channels</strong><p>Shared supply and I²C bus for three TMP117 devices.</p></div></div><div class="finding"><div class="finding-icon"><i class="fas fa-check" aria-hidden="true"></i><span class="finding-check">✓</span></div><div class="finding-text"><strong>pH channels</strong><p>Three PANI electrode signals and a shared reference signal.</p></div></div><div class="finding"><div class="finding-icon"><i class="fas fa-check" aria-hidden="true"></i><span class="finding-check">✓</span></div><div class="finding-text"><strong>Moisture / impedance</strong><p>Drive and sense connections are proposed for three zones; pin numbering is not finalized.</p></div></div></div></div><div class="relevance-box"><strong>Relevance to IWMTAS</strong><p>The interconnect sketch is an early plan for connecting a sensing strip to reusable acquisition electronics.</p></div></div></article><article class="paper-card"><div class="paper-card-header"><div class="paper-num">pH circuit · Draft design</div><h3>PANI Electrode Readout and Multiplexing</h3><div class="authors">Handwritten design notes · pages 6–7</div></div><div class="paper-card-body"><div class="row g-3 mb-4"><div class="col-md-6"><figure class="fig-box h-100"><a class="evidence-link" href="img/evidence/circuit-page-6.jpg" target="_blank" rel="noopener noreferrer"><img class="new-evidence-image" src="img/evidence/circuit-page-6.jpg" alt="Circuit notes, p. 6 — PANI/CD74HC4067/INA333 signal-path sketch and bias/reference notes." loading="lazy" decoding="async"></a><figcaption class="fig-caption">Circuit notes, p. 6 — PANI/CD74HC4067/INA333 signal-path sketch and bias/reference notes.</figcaption></figure></div><div class="col-md-6"><figure class="fig-box h-100"><a class="evidence-link" href="img/evidence/circuit-page-7.jpg" target="_blank" rel="noopener noreferrer"><img class="new-evidence-image" src="img/evidence/circuit-page-7.jpg" alt="Circuit notes, p. 7 — Multiplexer channel/control sketch and tentative unity-gain buffer." loading="lazy" decoding="async"></a><figcaption class="fig-caption">Circuit notes, p. 7 — Multiplexer channel/control sketch and tentative unity-gain buffer.</figcaption></figure></div></div><div class="finding"><div class="finding-icon"><i class="fas fa-check" aria-hidden="true"></i><span class="finding-check">✓</span></div><div class="finding-text"><strong>Channel selection</strong><p>The sketch considers selecting one of three PANI channels with an analog multiplexer.</p></div></div><div class="finding"><div class="finding-icon"><i class="fas fa-check" aria-hidden="true"></i><span class="finding-check">✓</span></div><div class="finding-text"><strong>Differential measurement</strong><p>The INA333 is considered for the electrode signal readout relative to the Ag/AgCl reference.</p></div></div><div class="finding"><div class="finding-icon"><i class="fas fa-check" aria-hidden="true"></i><span class="finding-check">✓</span></div><div class="finding-text"><strong>Bias/reference planning</strong><p>A buffer is discussed; bias voltage, reference connection and op-amp choice are not presented as finalized.</p></div></div><div class="relevance-box"><strong>Relevance to IWMTAS</strong><p>The notes give the basis for later pH and moisture front-end design. The complete impedance circuit, calibration, power and safety validation remain unverified.</p></div></div></article></div></section><section id="evidence" class="py-5" style="background:#fff"><div class="container py-3"><div class="text-center mb-5"><div class="sec-tag">Evidence</div><h2 class="sec-title">Uploaded Documents and Images</h2><p class="text-muted mt-2 mx-auto" style="max-width:850px">Only the newly supplied materials used in these three entries are included.</p></div><div class="row g-3"><div class="col-md-6"><div class="info-box h-100"><h6>Handwritten circuit design notes</h6><p>Original uploaded PDF · 8 pages (last page blank).</p><p class="mt-2"><a href="documents/circuit-design-notes.pdf" target="_blank" rel="noopener">Open original PDF</a></p></div></div><div class="col-md-6"><div class="info-box h-100"><h6>Thermal Sensors course screenshot</h6><p>University of Colorado Boulder · Sensors and Sensor Circuit Design.</p><p class="mt-2"><a href="img/evidence/thermal-sensor-course.webp" target="_blank" rel="noopener">Open original screenshot</a></p></div></div></div><p class="mt-4"><a href="images.html">Browse all evidence images</a></p></div></section></main><footer class="footer-main"><div class="container"><div class="row g-4 pb-4"><div class="col-md-4"><h5>IWMTAS</h5><p>Intelligent Wound Monitoring &amp; Therapy Adjustment System<br>University of Peradeniya · Final Year Project</p></div><div class="col-md-4"><h5>Portfolio Sections</h5><a href="#week1">Week 1 — Thermal sensor learning</a><a href="#week2">Week 2 — ESP32-C3 / TMP117 design</a><a href="#week3">Week 3 — pH and multi-sensor interface</a></div><div class="col-md-4"><h5>Project Links</h5><a href="#evidence">Uploaded evidence</a><a href="images.html">Evidence image gallery</a><a href="team.html">Project team</a><a href="contact.html">Contact</a></div></div></div></footer><div class="footer-copy">© 2025–2026 IWMTAS FYP Portfolio | University of Peradeniya</div><a href="#top" class="portfolio-backtop" aria-label="Back to top">↑</a><script src="js/portfolio.js" defer></script></body></html>
